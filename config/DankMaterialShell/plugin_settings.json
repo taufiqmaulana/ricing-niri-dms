@@ -1,0 +1,32 @@
+{
+  "dankDesktopWeather": {
+    "enabled": true
+  },
+  "dmsLenovoBatterySettings": {
+    "enabled": true
+  },
+  "modernClock": {
+    "enabled": true
+  },
+  "dockerManager": {
+    "enabled": true
+  },
+  "screenCaptureToolbar": {
+    "enabled": true,
+    "captureMode": "interactive",
+    "toolbarOpacity": "1.00"
+  },
+  "batteryOSD": {
+    "enabled": true
+  },
+  "depthscape": {
+    "enabled": true,
+    "effectEnabled": true,
+    "action": "",
+    "threshold": 18,
+    "feather": 1
+  },
+  "titlebarSync": {
+    "enabled": true
+  }
+}

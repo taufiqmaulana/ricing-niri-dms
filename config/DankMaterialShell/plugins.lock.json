@@ -1,0 +1,29 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "auroraClock": {
+      "repo": "https://github.com/Hedayatbakhshi/dms-aurora-clock",
+      "commit": "5994733ae309d934a8da94574beadd8db24ba275"
+    },
+    "batteryOSD": {
+      "repo": "https://github.com/notsopreety/batteryOSD",
+      "commit": "170730fa798d0760662c32a17d98467b46ee02c7"
+    },
+    "depthscape": {
+      "repo": "https://github.com/Tz-slayer/depthscape",
+      "commit": "6384aed7e1dbbb09dac1c3a95376eb8cc7aa1821"
+    },
+    "dmsLenovoBatterySettings": {
+      "repo": "https://github.com/neoscaler/dms-lenovo-battery-settings",
+      "commit": "208dcc2dc732ce084085bd2e8b39bdb071ae1fe7"
+    },
+    "dockerManager": {
+      "repo": "https://github.com/LuckShiba/DmsDockerManager",
+      "commit": "f6f7d94c84510da098980a2bb733137e90f98fd8"
+    },
+    "screenCaptureToolbar": {
+      "repo": "https://github.com/JDKamalakar/DMS-ScreenCapture_Toolbar",
+      "commit": "ee2050e6398bbd1a0fc56df9bbd0468944e87aec"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=WhatsApp quake-style toggle widget
+PartOf=graphical-session.target
+After=graphical-session.target dms.service
+Wants=dms.service
+
+[Service]
+ExecStart=%h/.local/bin/whatsapp-widget
+Restart=on-failure
+RestartSec=2
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+[Install]
+WantedBy=graphical-session.target

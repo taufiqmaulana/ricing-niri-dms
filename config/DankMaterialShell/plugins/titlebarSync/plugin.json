@@ -1,0 +1,14 @@
+{
+    "id": "titlebarSync",
+    "name": "Titlebar Sync",
+    "description": "Matches the bar background to the title bar color of the maximized window",
+    "version": "0.1.0",
+    "author": "taufiq",
+    "type": "daemon",
+    "capabilities": ["daemon", "ipc"],
+    "component": "./TitlebarSync.qml",
+    "icon": "format_color_fill",
+    "compositors": ["niri"],
+    "dependencies": ["python3"],
+    "permissions": ["settings_read", "process"]
+}

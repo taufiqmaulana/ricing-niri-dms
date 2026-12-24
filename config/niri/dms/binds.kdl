@@ -1,0 +1,5 @@
+binds {
+    Mod+space hotkey-overlay-title="Spotlight Bar: Open" { spawn "dms" "ipc" "call" "spotlight-bar" "open"; }
+    Mod+B { spawn "google-chrome-stable" "--profile-directory=Profile 4"; }
+    Mod+Grave hotkey-overlay-title="WhatsApp: Toggle" { spawn "whatsapp-widget"; }
+}
