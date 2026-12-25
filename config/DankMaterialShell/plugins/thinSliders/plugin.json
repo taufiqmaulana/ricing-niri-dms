@@ -1,0 +1,12 @@
+{
+    "id": "thinSliders",
+    "name": "Thin Sliders",
+    "description": "Makes the standard DMS sliders thinner",
+    "version": "0.1.0",
+    "author": "taufiq",
+    "type": "daemon",
+    "capabilities": ["daemon"],
+    "component": "./ThinSliders.qml",
+    "icon": "tune",
+    "permissions": ["settings_read"]
+}
