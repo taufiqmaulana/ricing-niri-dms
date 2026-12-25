@@ -22,6 +22,16 @@ PluginComponent {
         samples = next;
     }
 
+    // WCAG contrast ratio, 1 (none) to 21.
+    function contrast(a, b) {
+        const lum = c => {
+            const f = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+            return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+        };
+        const x = lum(a), y = lum(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
+
     // Saved samples of windows that are not showing can't be rechecked, so drop them.
     function forgetHidden() {
         const next = {};
@@ -50,7 +60,8 @@ PluginComponent {
                         app: s.appId,
                         color: s.color,
                         applied: String(s.barWindow?.barConfig?.surfaceCustomColor ?? ""),
-                        strip: s.stripShown
+                        strip: s.stripShown,
+                        clearPills: s.clearPills
                     })));
         }
     }
@@ -205,6 +216,8 @@ PluginComponent {
 
             // Runtime-only: replaces the live window's config, never SettingsData.
             // Follows barItem.barConfig, so bar settings changes still come through.
+            // Widget pills go transparent too, unless the widget text needs them to stay readable.
+            readonly property bool clearPills: color !== "" && root.contrast(Qt.color(color), Theme.surfaceText) >= 4.5
             readonly property var wantedConfig: {
                 const base = barItem?.barConfig ?? null;
                 if (!base || color === "")
@@ -212,7 +225,10 @@ PluginComponent {
                 return Object.assign({}, base, {
                     surfaceColor: "custom",
                     surfaceCustomColor: color
-                });
+                }, clearPills ? {
+                    widgetFollowInterfaceStyle: false,
+                    widgetTransparency: 0
+                } : {});
             }
             onWantedConfigChanged: apply()
             onBarWindowChanged: {

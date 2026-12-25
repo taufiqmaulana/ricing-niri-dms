@@ -334,7 +334,7 @@
   "frameRounding": 12,
   "frameMode": "separate",
   "configVersion": 52,
-  "radiusStrength": 38,
+  "radiusStrength": 8,
   "dockConfigs": [
     {
       "id": "dock",
