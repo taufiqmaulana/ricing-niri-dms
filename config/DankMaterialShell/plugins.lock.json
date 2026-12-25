@@ -11,15 +11,15 @@
     },
     "dmsLenovoBatterySettings": {
       "repo": "https://github.com/neoscaler/dms-lenovo-battery-settings",
-      "commit": "208dcc2dc732ce084085bd2e8b39bdb071ae1fe7"
+      "commit": "4dc528411a2c6e5872bad21b0df42d074ded07a4"
     },
     "dockerManager": {
       "repo": "https://github.com/LuckShiba/DmsDockerManager",
-      "commit": "f6f7d94c84510da098980a2bb733137e90f98fd8"
+      "commit": "65a705b57639822720893123b5af88142291dde4"
     },
     "screenCaptureToolbar": {
       "repo": "https://github.com/JDKamalakar/DMS-ScreenCapture_Toolbar",
-      "commit": "ee2050e6398bbd1a0fc56df9bbd0468944e87aec"
+      "commit": "5ea5f3f17c75da33362f5c1fab198d9adba7bf8e"
     }
   }
 }
