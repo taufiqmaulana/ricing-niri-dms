@@ -4,6 +4,10 @@ My [niri](https://github.com/YaLTeR/niri) desktop with
 [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) (DMS).
 In use with niri 26.04 and DMS 2.2.1 on Arch Linux.
 
+[![Demo: depth wallpaper, Today card, bar matching a maximized window, control center](assets/demo.webp)](assets/demo.mp4)
+
+Click the preview for the [full quality video](assets/demo.mp4) (36 seconds, no sound).
+
 ## Contents
 
 `config/` mirrors `~/.config`:
