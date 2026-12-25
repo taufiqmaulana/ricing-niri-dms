@@ -23,7 +23,7 @@ In use with niri 26.04 and DMS 2.2.1 on Arch Linux.
 | `systemd/user/whatsapp-widget.service` | Starts the WhatsApp toggle widget after DMS |
 
 `patches/auroraClock.patch` is my restyle of the Aurora Clock plugin: thin, tall
-digits with a soft layered shadow.
+digits with sharp, smooth edges and a single soft shadow.
 
 ## Install
 

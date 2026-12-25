@@ -1,5 +1,5 @@
 diff --git a/AuroraClockWidget.qml b/AuroraClockWidget.qml
-index fac2d64..353af8c 100644
+index fac2d64..4204a66 100644
 --- a/AuroraClockWidget.qml
 +++ b/AuroraClockWidget.qml
 @@ -1,5 +1,6 @@
@@ -9,7 +9,7 @@ index fac2d64..353af8c 100644
  import Quickshell
  import qs.Common
  import qs.Widgets
-@@ -53,19 +54,83 @@ DesktopPluginComponent {
+@@ -53,19 +54,48 @@ DesktopPluginComponent {
              Layout.fillHeight: true
              spacing: 0
  
@@ -28,77 +28,42 @@ index fac2d64..353af8c 100644
 -                elide: Text.ElideRight
 -                wrapMode: Text.NoWrap
 +
++                // The shadow goes on this wrapper, not on the text: the text is stretched, and a
++                // layer on it would stretch pixels. Here the outline is drawn at its final size.
 +                Item {
 +                    anchors.fill: parent
 +                    layer.enabled: true
-+                    layer.effect: MultiEffect {
-+                        blurEnabled: true
-+                        blur: 0.5
-+                        blurMax: 24
-+                    }
-+
-+                    Repeater {
-+                        model: 5
-+
-+                        StyledText {
-+                            anchors.fill: parent
-+                            text: root.timeText
-+                            font.family: root.resolvedFontFamily
-+                            font.pixelSize: root.height * 0.78
-+                            fontSizeMode: Text.Fit
-+                            minimumPixelSize: Theme.fontSizeLarge * 2
-+                            font.weight: Font.Light
-+                            color: Qt.darker(Theme.primary, 1.0 + (index + 1) * 0.1)
-+                            opacity: 0.32 - index * 0.05
-+                            horizontalAlignment: Text.AlignHCenter
-+                            elide: Text.ElideRight
-+                            wrapMode: Text.NoWrap
-+                            z: -(index + 1)
-+
-+                            transform: [
-+                                Scale {
-+                                    origin.x: width / 2
-+                                    origin.y: height / 2
-+                                    xScale: 0.7
-+                                    yScale: 1.4
-+                                },
-+                                Translate {
-+                                    x: (index + 1) * 1.1
-+                                    y: (index + 1) * 1.4
-+                                }
-+                            ]
-+                        }
-+                    }
-+                }
-+
-+                StyledText {
-+                    anchors.fill: parent
-+                    text: root.timeText
-+                    font.family: root.resolvedFontFamily
-+                    font.pixelSize: root.height * 0.78
-+                    fontSizeMode: Text.Fit
-+                    minimumPixelSize: Theme.fontSizeLarge * 2
-+                    font.weight: Font.Light
-+                    color: Theme.primary
-+                    horizontalAlignment: Text.AlignHCenter
-+                    elide: Text.ElideRight
-+                    wrapMode: Text.NoWrap
-+                    z: 10
-+
-+                    transform: Scale {
-+                        origin.x: width / 2
-+                        origin.y: height / 2
-+                        xScale: 0.7
-+                        yScale: 1.4
-+                    }
-+
-+                    layer.enabled: true
++                    layer.smooth: true
++                    // Twice the screen's resolution, averaged down, for smooth curves.
++                    layer.textureSize: Qt.size(Math.ceil(width * Screen.devicePixelRatio) * 2, Math.ceil(height * Screen.devicePixelRatio) * 2)
 +                    layer.effect: MultiEffect {
 +                        shadowEnabled: true
-+                        shadowHorizontalOffset: 1
-+                        shadowVerticalOffset: 1.5
-+                        shadowBlur: 0.6
-+                        shadowColor: Qt.rgba(0, 0, 0, 0.15)
++                        shadowVerticalOffset: 2
++                        shadowBlur: 0.5
++                        blurMax: 24
++                        shadowColor: Qt.rgba(0, 0, 0, 0.35)
++                    }
++
++                    StyledText {
++                        anchors.fill: parent
++                        text: root.timeText
++                        font.family: root.resolvedFontFamily
++                        font.pixelSize: root.height * 0.78
++                        fontSizeMode: Text.Fit
++                        minimumPixelSize: Theme.fontSizeLarge * 2
++                        font.weight: Font.Light
++                        color: Theme.primary
++                        renderType: Text.CurveRendering
++                        horizontalAlignment: Text.AlignHCenter
++                        elide: Text.ElideRight
++                        wrapMode: Text.NoWrap
++
++                        transform: Scale {
++                            origin.x: width / 2
++                            origin.y: height / 2
++                            xScale: 0.7
++                            yScale: 1.4
++                        }
 +                    }
 +                }
              }
