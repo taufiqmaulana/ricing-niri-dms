@@ -1,7 +1,7 @@
 {
     "id": "todayPanel",
     "name": "Today Panel",
-    "description": "Date, weather, tasks and system vitals in one desktop card",
+    "description": "Date, weather, tasks, Claude Code usage and system vitals in one desktop card",
     "version": "0.1.0",
     "author": "taufiq",
     "type": "desktop",
@@ -9,5 +9,6 @@
     "component": "./TodayPanel.qml",
     "settings": "./TodayPanelSettings.qml",
     "icon": "today",
-    "permissions": ["settings_read", "settings_write"]
+    "dependencies": ["python3"],
+    "permissions": ["settings_read", "settings_write", "process"]
 }

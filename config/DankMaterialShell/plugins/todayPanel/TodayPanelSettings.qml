@@ -26,4 +26,11 @@ PluginSettings {
         description: "CPU, memory, disk and battery. Click them to open the process list."
         defaultValue: true
     }
+
+    ToggleSetting {
+        settingKey: "showClaude"
+        label: "Show Claude Usage"
+        description: "Tokens used by Claude Code on this computer, today and over the last 7 days."
+        defaultValue: true
+    }
 }

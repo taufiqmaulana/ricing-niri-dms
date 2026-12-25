@@ -20,7 +20,7 @@ Click the preview for the [full quality video](assets/demo.mp4) (50 seconds, no 
 | `DankMaterialShell/plugins/titlebarSync/` | My own plugin: extends the top edge of the maximized window, gradient included, into the bar and hides the widget pills when the text stays readable |
 | `DankMaterialShell/plugins/deskClock/` | My own plugin: desktop clock that shows only the time, in tall digits. Uses the Inter font |
 | `DankMaterialShell/plugins/thinSliders/` | My own plugin: makes the standard DMS sliders thinner, without patching DMS |
-| `DankMaterialShell/plugins/todayPanel/` | My own plugin: desktop card with the date, weather, tasks and system vitals. DMS keeps widget positions outside these files, so place it with `dms ipc call desktopWidget edit` |
+| `DankMaterialShell/plugins/todayPanel/` | My own plugin: desktop card with the date, weather, tasks, Claude Code token use and system vitals. DMS keeps widget positions outside these files, so place it with `dms ipc call desktopWidget edit` |
 | `DankMaterialShell/plugins.lock.json` | Third-party plugins and their pinned commits |
 | `DankMaterialShell/themes/` | Installed DMS themes |
 | `kitty/`, `alacritty/` | Terminals, using the colors DMS generates |

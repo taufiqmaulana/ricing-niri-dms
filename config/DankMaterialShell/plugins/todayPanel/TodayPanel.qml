@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Widgets
@@ -12,9 +13,9 @@ DesktopPluginComponent {
     id: root
 
     minWidth: 280
-    minHeight: 240
+    minHeight: 300
     widgetWidth: 340
-    widgetHeight: 336
+    widgetHeight: 380
 
     // Take the keyboard only while in use; asking for it all the time would steal focus from windows.
     readonly property bool acceptsKeyboardFocus: hover.hovered || input.activeFocus
@@ -22,6 +23,32 @@ DesktopPluginComponent {
     readonly property real backgroundOpacity: (pluginData?.backgroundOpacity ?? 88) / 100
     readonly property bool showWeather: pluginData?.showWeather ?? true
     readonly property bool showSystem: pluginData?.showSystem ?? true
+    readonly property bool showClaude: pluginData?.showClaude ?? true
+
+    // Claude Code tokens for the last seven days, today last. Empty when Claude Code isn't used here.
+    property var claudeDays: []
+    readonly property real claudeWeek: claudeDays.reduce((sum, n) => sum + n, 0)
+
+    function shortCount(n) {
+        if (n >= 999500)
+            return (n / 1e6).toFixed(1) + "M";
+        return n >= 1000 ? Math.round(n / 1000) + "K" : String(n);
+    }
+
+    Process {
+        id: claudeUsage
+        command: ["nice", "python3", Qt.resolvedUrl("claude_usage.py").toString().replace("file://", "")]
+        stdout: StdioCollector {
+            onStreamFinished: root.claudeDays = text.trim() ? JSON.parse(text).days : []
+        }
+    }
+    Timer {
+        interval: 5 * 60 * 1000
+        running: root.showClaude
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: claudeUsage.running = true
+    }
 
     readonly property date now: clock.date
     readonly property string todayKey: Qt.formatDate(now, "yyyy-MM-dd")
@@ -325,6 +352,74 @@ DesktopPluginComponent {
             }
             HoverHandler {
                 cursorShape: Qt.IBeamCursor
+            }
+        }
+
+        Divider {
+            visible: claude.visible
+        }
+
+        RowLayout {
+            id: claude
+            Layout.fillWidth: true
+            visible: root.showClaude && root.claudeWeek > 0
+            spacing: Theme.spacingM
+
+            Column {
+                Layout.fillWidth: true
+                spacing: Theme.spacingXXS
+
+                StyledText {
+                    text: "Claude tokens"
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: Theme.surfaceVariantText
+                }
+                StyledText {
+                    text: root.shortCount(root.claudeDays[6] ?? 0) + " today"
+                    font.pixelSize: Theme.fontSizeMedium
+                    font.weight: Font.DemiBold
+                    color: Theme.surfaceText
+                }
+            }
+            Column {
+                spacing: Theme.spacingXXS
+
+                StyledText {
+                    anchors.right: parent.right
+                    text: "7 days"
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: Theme.surfaceVariantText
+                }
+                StyledText {
+                    anchors.right: parent.right
+                    text: root.shortCount(root.claudeWeek)
+                    font.pixelSize: Theme.fontSizeMedium
+                    font.weight: Font.DemiBold
+                    color: Theme.surfaceText
+                }
+            }
+            Row {
+                Layout.preferredHeight: 32
+                spacing: 4
+
+                Repeater {
+                    model: 7
+
+                    Item {
+                        id: day
+                        required property int index
+                        width: 6
+                        height: parent.height
+
+                        Rectangle {
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: Math.max(2, parent.height * (root.claudeDays[day.index] ?? 0) / Math.max(1, ...root.claudeDays))
+                            radius: 1
+                            color: day.index === 6 ? Theme.primary : Theme.withAlpha(Theme.surfaceText, 0.3)
+                        }
+                    }
+                }
             }
         }
 
