@@ -1,0 +1,12 @@
+{
+    "id": "deskClock",
+    "name": "Desk Clock",
+    "description": "The time in tall, sharp digits, and nothing else",
+    "version": "0.1.0",
+    "author": "taufiq",
+    "type": "desktop",
+    "capabilities": ["desktop-widget"],
+    "component": "./DeskClock.qml",
+    "icon": "schedule",
+    "permissions": ["settings_read"]
+}

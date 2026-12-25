@@ -40,9 +40,6 @@ while IFS=$'\t' read -r name url commit; do
     fi
     git clone --quiet "$url" "$plugins/$name"
     git -C "$plugins/$name" checkout --quiet "$commit"
-    if [[ -f $repo/patches/$name.patch ]]; then
-        git -C "$plugins/$name" apply "$repo/patches/$name.patch"
-    fi
     echo "plugin $name installed"
 done < <(python3 -c '
 import json, sys

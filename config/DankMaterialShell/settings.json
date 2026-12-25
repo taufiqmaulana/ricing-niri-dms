@@ -335,17 +335,14 @@
   ],
   "desktopWidgetInstances": [
     {
-      "id": "dw_1792839569395_70pqm45y9",
-      "widgetType": "auroraClock",
-      "name": "Aurora Clock",
+      "id": "dw_desk_clock",
+      "widgetType": "deskClock",
+      "name": "Desk Clock",
       "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
-        ],
-        "showSeconds": false,
-        "showDate": false,
-        "fontFamily": "Inter Medium"
+        ]
       }
     },
     {

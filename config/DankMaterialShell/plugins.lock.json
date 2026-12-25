@@ -1,10 +1,6 @@
 {
   "lockfileVersion": 1,
   "plugins": {
-    "auroraClock": {
-      "repo": "https://github.com/Hedayatbakhshi/dms-aurora-clock",
-      "commit": "5994733ae309d934a8da94574beadd8db24ba275"
-    },
     "batteryOSD": {
       "repo": "https://github.com/notsopreety/batteryOSD",
       "commit": "170730fa798d0760662c32a17d98467b46ee02c7"
