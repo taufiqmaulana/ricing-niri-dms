@@ -15,6 +15,7 @@ In use with niri 26.04 and DMS 2.2.1 on Arch Linux.
 | `DankMaterialShell/settings.json` | Bar, control center, theme and widget settings |
 | `DankMaterialShell/plugins/titlebarSync/` | My own plugin: extends the top edge of the maximized window, gradient included, into the bar and hides the widget pills when the text stays readable |
 | `DankMaterialShell/plugins/thinSliders/` | My own plugin: makes the standard DMS sliders thinner, without patching DMS |
+| `DankMaterialShell/plugins/todayPanel/` | My own plugin: desktop card with the date, weather, tasks and system vitals. DMS keeps widget positions outside these files, so place it with `dms ipc call desktopWidget edit` |
 | `DankMaterialShell/plugins.lock.json` | Third-party plugins and their pinned commits |
 | `DankMaterialShell/themes/` | Installed DMS themes |
 | `kitty/`, `alacritty/` | Terminals, using the colors DMS generates |

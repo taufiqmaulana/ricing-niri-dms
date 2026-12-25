@@ -315,6 +315,17 @@
         "showDate": false,
         "fontFamily": "Inter Medium"
       }
+    },
+    {
+      "id": "dw_today_panel",
+      "widgetType": "todayPanel",
+      "name": "Today Panel",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ]
+      }
     }
   ],
   "builtInPluginSettings": {

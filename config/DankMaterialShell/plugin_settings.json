@@ -31,5 +31,8 @@
   },
   "thinSliders": {
     "enabled": true
+  },
+  "todayPanel": {
+    "enabled": true
   }
 }
