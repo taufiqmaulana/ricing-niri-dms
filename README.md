@@ -23,7 +23,6 @@ Click the preview for the [full quality video](assets/demo.mp4) (36 seconds, no 
 | `DankMaterialShell/plugins.lock.json` | Third-party plugins and their pinned commits |
 | `DankMaterialShell/themes/` | Installed DMS themes |
 | `kitty/`, `alacritty/` | Terminals, using the colors DMS generates |
-| `quickshell/shell.qml` | Standalone experimental bubble dock, not started automatically |
 | `tide-island/` | Tide Island settings and niri shortcuts |
 | `systemd/user/whatsapp-widget.service` | Starts the WhatsApp toggle widget after DMS |
 
